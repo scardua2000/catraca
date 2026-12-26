@@ -13,6 +13,8 @@
 
 ## Situação de implementação (branch feature/f04-api-parceiros)
 
+_Registro da entrega desta feature, escrito antes das integrações com as demais; itens citados abaixo como pendentes de outra feature foram reavaliados depois. O estado atual de cada item está em `../../estado.md` e nos relatórios mais recentes._
+
 Implementado: `GET /api/partner/events`, `POST /api/partner/events/{eventId}/purchases` e `GET /api/partner/tickets/{ticketId}`, com `X-Api-Key` validada antes de qualquer outra verificação (chave em `PARTNER_API_KEY`, definida no Compose; sem a variável todas as rotas respondem 401). A compra reutiliza `purchaseTicket` da F03 (mesmo lock do evento e mesmo job de gateway), sem vínculo a participante. Testes em `tests/partner.test.mjs` rodam nos gates. Ausência de relatório de avaliação não é aprovação.
 
 | Item | Exercitável na F04 | Pendente de integração (não aprovado) |

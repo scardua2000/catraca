@@ -14,6 +14,8 @@
 
 ## Situação de implementação (branch feature/f03-compras)
 
+_Registro da entrega desta feature, escrito antes das integrações com as demais; itens citados abaixo como pendentes de outra feature foram reavaliados depois. O estado atual de cada item está em `../../estado.md` e nos relatórios mais recentes._
+
 Implementado: compra pela vitrine (`POST /api/compras`, formulário `eventId` e `cardNumber`, sessão de participante, mesma origem), serviço transacional de compra com lock do evento, worker separado (`scripts/worker.mjs`, serviço `worker` do Compose iniciado por `npm run up`), jobs persistentes e Meus ingressos em `/conta/ingressos`. Sucesso redireciona 303 para `/conta/ingressos?comprado=1`; cartão inválido, evento indisponível e esgotado redirecionam 303 para `/?erro=cartao`, `/?erro=indisponivel` e `/?erro=esgotado`; visitante vai para `/entrar` e organizador recebe 403. Tempos padrão: 2,5 s (rápido) e 32 s (lento); as variáveis `GATEWAY_FAST_MS` e `GATEWAY_SLOW_MS` existem só para os testes automatizados e não são definidas no Compose. Não há API de parceiros ainda (F04), portanto a corrida é exercitada pelo canal vitrine, que usa o mesmo serviço. Testes em `tests/purchases.test.mjs` rodam nos gates. Ausência de relatório de avaliação não é aprovação.
 
 | Item | Exercitável na F03 | Pendente de integração (não aprovado) |
