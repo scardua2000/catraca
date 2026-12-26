@@ -1,0 +1,29 @@
+{
+  "name": "catraca",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "up": "node scripts/compose.mjs up",
+    "down": "node scripts/compose.mjs down",
+    "gates": "node scripts/compose.mjs gates",
+    "seed": "node scripts/compose.mjs seed",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0",
+    "test:inside": "node --test tests/*.test.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.13",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}
