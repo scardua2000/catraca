@@ -1,6 +1,6 @@
 # F01 — Contrato verificável
 
-**Pré-requisitos:** versão futura implementada, Linux/macOS ou WSL, Docker com Compose, Git, Node.js LTS; subir projeto pelo comando de `AGENTS.md`, seed ativo, navegador e credenciais do README futuro. Os procedimentos abaixo são critérios planejados, ainda não executáveis nesta rodada. Usar dados novos e sessão independente para cada ator.
+**Pré-requisitos:** versão implementada, Linux/macOS ou WSL, Docker com Compose, Git, Node.js LTS; subir projeto pelo comando de `AGENTS.md`, seed ativo, navegador e credenciais do README. Os veredictos de cada item constam nos relatórios de avaliação independente apontados em `../../estado.md`; ausência de relatório não é aprovação. Usar dados novos e sessão independente para cada ator.
 
 | Item | Critérios PRD | Procedimento e efeito observável |
 |---|---|---|
@@ -9,4 +9,4 @@
 | F01-T03 | A03, I01, I06 | Como A criar evento; B não o lista nem obtém dados pela URL direta de gestão/painel/check-in. Repetir com visitante e participante; nenhum dado é exposto e operação é negada. |
 | F01-T04 | I02 | Como participante novo comprar na vitrine com cartão rápido aprovado; confirmar ingresso apenas em sua lista, não na lista de outro participante; comprar pela API com e-mail idêntico e confirmar que ingresso API não é vinculado a essa conta. |
 
-I01/I02/I06 exigem F02/F03/F05 integradas respectivamente; até então marcar bloqueado, não aprovado.
+I01 exige F02, I02 exige F03 e F04 (compra pela API) e I06 exige F05 integradas; enquanto a integração não for avaliada, marcar bloqueado, não aprovado.

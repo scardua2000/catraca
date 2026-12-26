@@ -1,6 +1,6 @@
 # F02 — Contrato verificável
 
-**Pré-requisitos:** projeto futuro implementado; Linux/macOS ou WSL, Docker/Compose, Git e Node.js LTS; subida e seed conforme `AGENTS.md`, URLs/credenciais/chave no README futuro, navegador e F01. Itens cruzados dependem também das features indicadas. Estas verificações ainda não foram executadas.
+**Pré-requisitos:** projeto implementado; Linux/macOS ou WSL, Docker/Compose, Git e Node.js LTS; subida e seed conforme `AGENTS.md`, URLs/credenciais/chave no README, navegador e F01. Itens cruzados dependem também das features indicadas. Os veredictos de cada item constam nos relatórios de avaliação independente apontados em `../../estado.md`; ausência de relatório não é aprovação.
 
 | Item | Critérios PRD | Procedimento e efeito observável |
 |---|---|---|

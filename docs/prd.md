@@ -1,7 +1,7 @@
 # PRD — Catraca
 
 ## Objetivo e origem
-Venda local de ingressos para eventos pequenos, integrando vitrine, compras, gateway simulado, check-in, painel, API de parceiros e cancelamento. Fonte autorizada: `enunciado-especificacao.md`, uma reescrita do desafio; não se afirma que seja o texto original da plataforma. Esta rodada é somente especificação: nenhum aceite de produto ou comando futuro está implementado.
+Venda local de ingressos para eventos pequenos, integrando vitrine, compras, gateway simulado, check-in, painel, API de parceiros e cancelamento. Fonte autorizada: `enunciado-especificacao.md`, uma reescrita do desafio; não se afirma que seja o texto original da plataforma. O PRD nasceu como especificação; as features F01–F06 foram implementadas depois, e o estágio real e os relatórios de avaliação estão em `docs/estado.md`.
 
 ## Atores e estados
 Visitante consulta a vitrine; participante cadastra-se, autentica-se e compra; organizadores provisionados por seed gerenciam somente seus eventos; parceiro usa chave de API. Eventos: `draft`, `published`, `cancelled`. Ingressos: `pending`, `confirmed`, `declined`, `cancelled`, `refunded`; check-in é booleano independente. Valores são inteiros em centavos e datas são instantes UTC.
@@ -97,5 +97,5 @@ IDs estáveis; todos devem ser observados na execução, não apenas por inspeç
 ## Fora de escopo
 Deploy, gateway real, e-mail/notificações, app mobile, refinamento visual, cadastro de organizador, múltiplos ingressos por compra, assentos marcados, cancelamento/transferência pelo participante e atualização em tempo real. Recarregar é suficiente; fluxos de data consideram pelo menos um dia de margem.
 
-## Processo e conclusão futura
-Harness futuro: subir de clone limpo com seed em um comando; derrubar todos os serviços; gates automatizados; seed idempotente com duas contas organizadoras e uma participante. README deverá registrar URLs, credenciais e chave de teste, mapa e PRs. Avaliação independente por agente em contexto separado para cada feature e regressão na main final: relatórios novos imutáveis após commit, data, commit avaliado, ferramenta/modelo, veredito e evidências por item; correção exige novo relatório. `docs/estado.md` é a fonte de status. Não há implementação, PRs, testes de produto ou avaliações concluídas nesta rodada.
+## Processo e conclusão
+Harness: subir de clone limpo com seed em um comando; derrubar todos os serviços; gates automatizados; seed idempotente com duas contas organizadoras e uma participante. O README registra URLs, credenciais e chave de teste, mapa e PRs. Avaliação independente por agente em contexto separado para cada feature e regressão na main final: relatórios novos imutáveis após commit, data, commit avaliado, ferramenta/modelo, veredito e evidências por item; correção exige novo relatório. `docs/estado.md` é a fonte de status. A implementação, os PRs, os testes de produto e as avaliações constam no repositório; `docs/estado.md` informa o que foi comprovado e o que segue pendente.

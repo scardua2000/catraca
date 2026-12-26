@@ -1,6 +1,6 @@
 # F04 — Contrato verificável
 
-**Pré-requisitos:** implementação futura de F01–F04 em execução em Linux/macOS ou WSL com Docker/Compose, Git e Node.js LTS; seed, `$API`, `$KEY` e credenciais documentados no README; navegador e cliente HTTP. Os efeitos abaixo ainda não foram observados.
+**Pré-requisitos:** implementação de F01–F04 em execução em Linux/macOS ou WSL com Docker/Compose, Git e Node.js LTS; seed, `$API`, `$KEY` e credenciais documentados no README; navegador e cliente HTTP. Os veredictos de cada item constam nos relatórios de avaliação independente apontados em `../../estado.md`; ausência de relatório não é aprovação.
 
 | Item | Critérios PRD | Procedimento e efeito observável |
 |---|---|---|

@@ -1,6 +1,6 @@
 # F03 — Compra e gateway: especificação
 
-Fonte: `../../prd.md`, C01–C04, I02, I03, I05, I08, I10. Previsto, não implementado.
+Fonte: `../../prd.md`, C01–C04, I02, I03, I05, I08, I10. Implementada; estado e relatórios em `../../estado.md`.
 
 Um serviço compartilhado atende vitrine e API: valida cartão com exatamente 16 dígitos antes de gravar; dentro de transação PostgreSQL `READ COMMITTED`, bloqueia linha do evento com `FOR UPDATE`, depois verifica estado e conta `pending`+`confirmed`, valida capacidade, grava ingresso com código único e snapshot de preço e job do simulador, então comita e retorna. Compras da vitrine associam usuário F01; compras API ficam sem usuário e guardam e-mail comprador. Nenhum cartão integral é persistido ou exposto em log.
 

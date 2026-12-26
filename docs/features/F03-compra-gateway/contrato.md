@@ -1,6 +1,6 @@
 # F03 — Contrato verificável
 
-**Pré-requisitos:** Linux/macOS ou WSL, Docker/Compose, Git, Node.js LTS; versão futura no ar pelo comando de `AGENTS.md`, seed e README, navegador, relógio e ferramentas HTTP; F01/F02 disponíveis. Tempos abaixo usam configuração padrão, não relógio acelerado. As verificações ainda não foram executadas.
+**Pré-requisitos:** Linux/macOS ou WSL, Docker/Compose, Git, Node.js LTS; versão implementada no ar pelo comando de `AGENTS.md`, seed e README, navegador, relógio e ferramentas HTTP; F01/F02 disponíveis. Tempos abaixo usam configuração padrão, não relógio acelerado. Os veredictos de cada item constam nos relatórios de avaliação independente apontados em `../../estado.md`; ausência de relatório não é aprovação.
 
 | Item | Critérios PRD | Procedimento e efeito observável |
 |---|---|---|
