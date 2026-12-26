@@ -1,7 +1,7 @@
 # Guia de agentes — Catraca
 
 ## Situação
-Fundação Next.js/PostgreSQL, acesso F01, eventos F02 e compra/gateway F03 (worker em container) implementados; integrações entre features, PR paralelo e avaliação completa permanecem pendentes. Fonte autorizada: `enunciado-especificacao.md` (reescrita), PRD em `docs/prd.md`.
+Fundação, F01 a F06 implementadas (conta/acesso, eventos, compra/gateway com worker, API de parceiros, check-in/painel e cancelamento). O estágio real e os relatórios estão em `docs/estado.md`. Fonte autorizada: `enunciado-especificacao.md` (reescrita), PRD em `docs/prd.md`.
 
 ## Comandos
 Executar na raiz em Windows, Linux ou macOS, com Docker/Compose, Git e Node.js LTS; WSL também é suportado.
@@ -12,7 +12,7 @@ npm run down
 npm run gates
 ```
 
-`up` constrói, sobe o banco, aplica schema e seed e sobe a página inicial; `down` encerra os serviços/portas e preserva o volume; `gates` executa testes automatizados e TypeScript. `npm run seed` reexecuta a seed. O README documenta porta, credenciais locais e chave de parceiro. Compose contém aplicação e banco; o worker (`scripts/worker.mjs`) é o serviço `worker`, iniciado por `up`.
+`up` constrói, sobe o banco, aplica schema e seed e sobe a página inicial; `down` encerra os serviços/portas e preserva o volume; `gates` executa testes automatizados e TypeScript. `npm run seed` reexecuta a seed. O README documenta porta, credenciais locais e chave de parceiro. Compose contém banco, init (seed), aplicação e worker; o worker (`scripts/worker.mjs`) é o serviço `worker`, iniciado por `up`.
 
 ## Regras
 - Seguir `docs/prd.md`, contratos e ordem das waves. Na wave 4, F04 e F05 em worktrees/branches separados e PRs próprios com commits comprovadamente sobrepostos; registrar links. Só criar commit ou publicar quando autorizado pelo usuário.
@@ -27,6 +27,6 @@ npm run gates
 - `docs/prd.md`: critérios, dependências, waves e decisões.
 - `docs/features/F*-*/spec.md`, `plano.md`, `contrato.md`: decisão, etapas e aceites verificáveis por feature.
 - `docs/estado.md`: status e último relatório por feature.
-- Relatórios futuros: `docs/features/F*-*/avaliacoes/`, um arquivo novo por execução.
-- `README.md`: execução, credenciais locais, chave e mapa; links dos PRs serão acrescentados quando existirem.
-- `compose.yaml`, `Dockerfile`, `db/schema.sql`, `scripts/`, `tests/`: harness, esquema inicial, bootstrap e testes de fundação.
+- Relatórios de avaliação: `docs/features/F*-*/avaliacao-*.md` (F01 também tem `avaliacoes/`), um arquivo novo por execução; `docs/estado.md` aponta o mais recente.
+- `README.md`: como rodar, endereços, credenciais, mapa dos artefatos com os PRs (inclusive os da wave paralela) e decisões.
+- `compose.yaml`, `Dockerfile`, `db/schema.sql`, `scripts/`, `tests/`: harness, esquema, bootstrap, worker e testes dos gates.

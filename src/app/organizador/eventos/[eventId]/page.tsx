@@ -7,13 +7,13 @@ import { ErrorList, EventFields } from "../../event-form";
 
 export const dynamic = "force-dynamic";
 
-export default async function Evento({ params, searchParams }: { params: Promise<{ eventId: string }>; searchParams: Promise<{ erro?: string; criado?: string; salvo?: string; publicado?: string; checkin?: string }> }) {
+export default async function Evento({ params, searchParams }: { params: Promise<{ eventId: string }>; searchParams: Promise<{ erro?: string; criado?: string; salvo?: string; publicado?: string; cancelado?: string; checkin?: string }> }) {
   const account = await currentIdentity();
   if (!account || account.role !== "organizer") notFound();
   const { eventId } = await params;
   const event = await getOwnedEvent(account.id, eventId);
   if (!event) notFound();
-  const { erro, criado, salvo, publicado, checkin } = await searchParams;
+  const { erro, criado, salvo, publicado, cancelado, checkin } = await searchParams;
   const panel = await eventPanel(account.id, eventId);
   if (!panel) notFound();
   const checkinMessage = checkin && Object.hasOwn(checkinMessages, checkin) ? checkinMessages[checkin as keyof typeof checkinMessages] : null;
@@ -23,6 +23,7 @@ export default async function Evento({ params, searchParams }: { params: Promise
       {criado && <p>Evento criado como rascunho.</p>}
       {salvo && <p>Evento atualizado.</p>}
       {publicado && <p>Evento publicado.</p>}
+      {cancelado && <p>Evento cancelado: ingressos confirmados estornados e pendentes cancelados.</p>}
       <ErrorList codes={erro} />
       <p>Estado: {statusLabels[event.status]}</p>
       <p>Início: {formatUtc(event.startsAt)} | Local: {event.location} | Preço: {formatCents(event.priceCents)} | Lotação: {event.capacity} | Vagas ocupadas: {event.occupied}</p>
@@ -57,7 +58,12 @@ export default async function Evento({ params, searchParams }: { params: Promise
           <tr><th>Estornados</th><td>{String(panel.refunded)}</td></tr>
         </tbody>
       </table>
-      <p>O cancelamento do evento será disponibilizado com a F06.</p>
+      {event.status === "published" && (
+        <form method="post" action={`/api/organizador/eventos/${event.id}/cancelar`}>
+          <p>O cancelamento é irreversível.</p>
+          <button type="submit">Cancelar evento</button>
+        </form>
+      )}
       <p><Link href="/organizador">Voltar</Link></p>
     </main>
   );
