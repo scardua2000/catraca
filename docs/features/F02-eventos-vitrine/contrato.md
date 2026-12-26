@@ -13,6 +13,8 @@
 
 ## Situação de implementação (branch feature/f02-eventos)
 
+_Registro da entrega desta feature, escrito antes das integrações com as demais; itens citados abaixo como pendentes de outra feature foram reavaliados depois. O estado atual de cada item está em `../../estado.md` e nos relatórios mais recentes._
+
 Implementado: criação, edição e publicação por organizador proprietário, URL própria `/organizador/eventos/{id}`, vitrine pública na página inicial e testes automatizados em `tests/events.test.mjs` (gates). Execução do contrato e aprovação dependem de relatório de avaliação independente, registrado em `docs/estado.md`; ausência de relatório não é aprovação.
 
 | Item | Exercitável na F02 | Pendente de integração (não aprovado) |

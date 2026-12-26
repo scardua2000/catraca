@@ -12,6 +12,8 @@
 
 ## Situação de implementação (branch feature/f05-checkin-painel)
 
+_Registro da entrega desta feature, escrito antes das integrações com as demais; itens citados abaixo como pendentes de outra feature foram reavaliados depois. O estado atual de cada item está em `../../estado.md` e nos relatórios mais recentes._
+
 Implementado na URL de gestão `/organizador/eventos/{id}`: formulário de check-in (`POST /api/organizador/eventos/{id}/checkin`, campo `code`, resultado exibido na gestão em `?checkin=…`) e painel com Confirmados, Pendentes, Check-ins, Vagas disponíveis, Receita e Estornados. O check-in trava a linha do evento, consulta o ingresso e aplica a precedência R10; `checked_in` só muda enquanto o ingresso está confirmado e o evento não está cancelado. Testes em `tests/checkin.test.mjs` rodam nos gates, com ingressos de vitrine e de API inseridos diretamente. Ausência de relatório de avaliação não é aprovação.
 
 | Item | Exercitável na F05 | Pendente de integração (não aprovado) |

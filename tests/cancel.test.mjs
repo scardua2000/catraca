@@ -190,6 +190,63 @@ try {
     }
   });
 
+  await test('disputa determinística gateway x cancelamento: quem entra primeiro na fila do lock do evento decide, nos canais API e vitrine', async () => {
+    const waiting = async (pattern, timeoutMs = 6000) => {
+      const end = Date.now() + timeoutMs;
+      while (Date.now() < end) {
+        const result = await client.query("SELECT count(*)::int AS total FROM pg_stat_activity WHERE pid <> pg_backend_pid() AND wait_event_type = 'Lock' AND query LIKE $1", [pattern]);
+        if (result.rows[0].total > 0) return;
+        await sleep(20);
+      }
+      assert.fail(`ninguém esperando o lock: ${pattern}`);
+    };
+    const workerWaiter = 'SELECT status FROM events WHERE id = $1 FOR UPDATE%';
+    const cancelWaiter = '%owner_id = $2 FOR UPDATE%';
+    for (const channel of ['api', 'vitrine']) {
+      for (const order of ['gateway-primeiro', 'cancelamento-primeiro']) {
+        const eventId = await publishedEvent(cookieA, `disputa-${channel}-${order}`, 3);
+        let ticketId;
+        if (channel === 'api') ticketId = (await (await apiBuy(eventId, '4000000000000001')).json()).ticketId;
+        else {
+          assert.match((await post('/api/compras', { eventId, cardNumber: '4000000000000001' }, cookieP)).headers.get('location'), /comprado=1/);
+          ticketId = (await client.query('SELECT id FROM tickets WHERE event_id = $1', [eventId])).rows[0].id;
+        }
+        await client.query("UPDATE gateway_jobs SET due_at = now() + interval '1 hour' WHERE ticket_id = $1", [ticketId]);
+        await sleep(150);
+        const holder = new pg.Client({ connectionString: process.env.DATABASE_URL });
+        await holder.connect();
+        try {
+          await holder.query('BEGIN');
+          await holder.query('SELECT id FROM events WHERE id = $1 FOR UPDATE', [eventId]);
+          let cancelResponse;
+          if (order === 'gateway-primeiro') {
+            await client.query("UPDATE gateway_jobs SET due_at = now() - interval '1 second' WHERE ticket_id = $1", [ticketId]);
+            await waiting(workerWaiter);
+            cancelResponse = cancel(eventId, cookieA);
+            await waiting(cancelWaiter);
+          } else {
+            cancelResponse = cancel(eventId, cookieA);
+            await waiting(cancelWaiter);
+            await client.query("UPDATE gateway_jobs SET due_at = now() - interval '1 second' WHERE ticket_id = $1", [ticketId]);
+            await waiting(workerWaiter);
+          }
+          await holder.query('COMMIT');
+          assert.match((await cancelResponse).headers.get('location'), /cancelado=1/);
+        } finally {
+          await holder.query('ROLLBACK').catch(() => {});
+          await holder.end().catch(() => {});
+        }
+        await sleep(800);
+        const expected = order === 'gateway-primeiro' ? 'refunded' : 'cancelled';
+        const row = (await client.query('SELECT t.status, j.completed_at IS NOT NULL AS job_done FROM tickets t JOIN gateway_jobs j ON j.ticket_id = t.id WHERE t.id = $1', [ticketId])).rows[0];
+        assert.deepEqual(row, { status: expected, job_done: true }, `${channel} ${order}`);
+        await sleep(1500);
+        assert.equal((await client.query('SELECT status FROM tickets WHERE id = $1', [ticketId])).rows[0].status, expected);
+        assert.equal((await ticketOf(ticketId)).status, expected);
+      }
+    }
+  });
+
   await test('compras simultâneas e cancelamento: ocupadas nunca excedem a lotação e nada vende depois', async () => {
     const eventId = await publishedEvent(cookieA, 'compra-cancela', 3);
     const results = await Promise.all([...Array.from({ length: 12 }, () => apiBuy(eventId, '4000000000000003')), cancel(eventId, cookieA)]);

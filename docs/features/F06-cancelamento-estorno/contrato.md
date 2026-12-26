@@ -10,6 +10,8 @@
 
 ## Situação de implementação (branch feature/f06-cancelamento)
 
+_Registro da entrega desta feature, escrito antes das integrações com as demais; itens citados abaixo como pendentes de outra feature foram reavaliados depois. O estado atual de cada item está em `../../estado.md` e nos relatórios mais recentes._
+
 Implementado: `POST /api/organizador/eventos/{id}/cancelar` (botão na gestão do evento), em uma única transação que trava a linha do evento, exige evento publicado e dono, marca `cancelled`, converte `confirmed` em `refunded` e `pending` em `cancelled` e conclui os jobs abertos. O worker já exigia evento publicado e ingresso `pending` sob o mesmo lock, então a ordem de commit decide e uma resposta tardia nunca altera os dois estados. Evento cancelado sai da vitrine e da API, compra (vitrine ou API) é negada (`404 event_not_available` na API), edição e republicação são negadas, repetir o cancelamento não muda nada, e rascunho não pode ser cancelado. O painel de evento cancelado mostra Confirmados 0, Pendentes 0, Vagas 0, Receita R$0 e Estornados com a contagem de estornados; Check-ins considera apenas ingressos confirmados, logo é 0 após o estorno (como em F05-T05). Testes em `tests/cancel.test.mjs` rodam nos gates, com tempos de gateway reduzidos só nos testes. Ausência de relatório de avaliação não é aprovação.
 
 | Item | Exercitável | Observação |
