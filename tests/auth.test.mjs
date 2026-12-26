@@ -38,7 +38,8 @@ try {
   await test('cadastro público cria participante normalizado e rejeita duplicidade', async () => {
     const result = await post('/api/auth/cadastro', { name: 'Teste F01', email: `  ${email.toUpperCase()}  `, password, role: 'organizer' });
     assert.equal(result.status, 303);
-    assert.match(result.headers.get('location'), /cadastro=sucesso/);
+    assert.equal(new URL(result.headers.get('location'), base).href, `${base}/entrar?cadastro=sucesso`);
+    assert.equal((await fetch(new URL(result.headers.get('location'), base))).status, 200);
     const accounts = await client.query('SELECT id, email, role, password_hash FROM accounts WHERE email = $1', [email]);
     assert.equal(accounts.rowCount, 1);
     accountId = accounts.rows[0].id;
@@ -46,8 +47,8 @@ try {
     assert.notEqual(accounts.rows[0].password_hash, password);
     assert.match(accounts.rows[0].password_hash, /^scrypt:/);
     const duplicate = await post('/api/auth/cadastro', { name: 'Outra pessoa', email: email.toUpperCase(), password });
-    assert.match(duplicate.headers.get('location'), /erro=duplicado/);
-    const message = await request('/cadastro?erro=duplicado');
+    assert.equal(new URL(duplicate.headers.get('location'), base).href, `${base}/cadastro?erro=duplicado`);
+    const message = await fetch(new URL(duplicate.headers.get('location'), base));
     assert.match(await message.text(), /e-mail já está cadastrado/i);
   });
 
@@ -56,13 +57,16 @@ try {
     assert.match(wrong.headers.get('location'), /erro=invalido/);
     assert.equal(wrong.headers.get('set-cookie'), null);
     const session = await login(email, password);
-    assert.match(session.location, /\/conta$/);
+    assert.equal(new URL(session.location, base).href, `${base}/conta`);
+    assert.equal((await fetch(new URL(session.location, base), { headers: { cookie: session.cookie } })).status, 200);
     assert.match(session.setCookie, /HttpOnly/i);
     assert.match(session.setCookie, /SameSite=Lax/i);
     assert.equal((await request('/conta', { headers: { cookie: session.cookie } })).status, 200);
     assert.equal((await request('/organizador', { headers: { cookie: session.cookie } })).status, 404);
     const exit = await post('/api/auth/sair', {}, session.cookie);
     assert.equal(exit.status, 303);
+    assert.equal(new URL(exit.headers.get('location'), base).href, `${base}/entrar?saiu=1`);
+    assert.equal((await fetch(new URL(exit.headers.get('location'), base))).status, 200);
     const reuse = await request('/conta', { headers: { cookie: session.cookie } });
     assert.equal(reuse.status, 307);
     assert.match(reuse.headers.get('location'), /\/entrar$/);

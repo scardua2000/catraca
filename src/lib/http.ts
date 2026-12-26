@@ -11,8 +11,9 @@ export function sameOrigin(request: NextRequest) {
   }
 }
 
-export function redirectTo(request: NextRequest, path: string) {
-  return NextResponse.redirect(new URL(path, request.url), 303);
+export function redirectTo(_request: NextRequest, path: string) {
+  if (!path.startsWith("/") || path.startsWith("//")) throw new Error("Caminho de redirecionamento inválido");
+  return new NextResponse(null, { status: 303, headers: { Location: path } });
 }
 
 export function isSecure(request: NextRequest) {
