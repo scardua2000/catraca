@@ -1,7 +1,7 @@
 # Guia de agentes — Catraca
 
 ## Situação
-Fundação Next.js/PostgreSQL com seed e gates implementada; nenhuma feature de produto, PR paralelo ou avaliação de feature foi concluída. Fonte autorizada: `enunciado-especificacao.md` (reescrita), PRD em `docs/prd.md`.
+Fundação Next.js/PostgreSQL e acesso F01 implementados; integrações entre features, PR paralelo e avaliação completa permanecem pendentes. Fonte autorizada: `enunciado-especificacao.md` (reescrita), PRD em `docs/prd.md`.
 
 ## Comandos
 Executar na raiz em Windows, Linux ou macOS, com Docker/Compose, Git e Node.js LTS; WSL também é suportado.

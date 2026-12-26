@@ -1,6 +1,6 @@
 # Catraca
 
-Fundação de um produto de ingressos para o desafio do MBA Full Cycle. A página inicial é apenas um esqueleto: autenticação, vendas, gateway, check-in, API e demais features de produto ainda não estão implementados. A fonte autorizada é [`enunciado-especificacao.md`](enunciado-especificacao.md), uma especificação reescrita.
+Produto de ingressos para o desafio do MBA Full Cycle. Cadastro de participantes, acesso e saída estão disponíveis; vendas, gateway, gestão de eventos, check-in e API ainda não estão implementados. A fonte autorizada é [`enunciado-especificacao.md`](enunciado-especificacao.md), uma especificação reescrita.
 
 ## Executar
 
@@ -30,7 +30,7 @@ npm run seed
 | Organizador B | `organizador.b@catraca.local` | `CatracaLocal123!` |
 | Participante | `participante@catraca.local` | `CatracaLocal123!` |
 
-Chave de parceiro de desenvolvimento: `catraca-local-partner-key`. São credenciais públicas e exclusivamente locais; não usar em produção. A API e o login ainda não existem: a seed cria os registros, não uma interface de autenticação. O padrão configura `GATEWAY_MODE=simulated`; nenhum gateway, cobrança ou chave real de pagamento foi implementado nesta rodada.
+Chave de parceiro de desenvolvimento: `catraca-local-partner-key`. São credenciais públicas e exclusivamente locais; não usar em produção. Use `/cadastro` para criar conta de participante e `/entrar` para acessar as contas; `/organizador` é restrita a organizadores. A API de parceiros ainda não existe. O padrão configura `GATEWAY_MODE=simulated`; nenhum gateway, cobrança ou chave real de pagamento foi implementado nesta rodada.
 
 ## Arquitetura e estado
 
@@ -49,4 +49,4 @@ Next.js/TypeScript em Node.js LTS e PostgreSQL em containers; Compose coordena b
   - [F05 Check-in e painel](docs/features/F05-checkin-painel/)
   - [F06 Cancelamento e estorno](docs/features/F06-cancelamento-estorno/)
 
-Avaliações independentes e links de PRs paralelos serão registrados quando existirem; nenhuma feature de produto foi concluída.
+Avaliações independentes e links de PRs paralelos serão registrados quando existirem; consulte o estado para integrações ainda pendentes.
