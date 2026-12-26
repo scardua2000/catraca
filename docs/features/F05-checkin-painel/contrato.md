@@ -1,6 +1,6 @@
 # F05 — Contrato verificável
 
-**Pré-requisitos:** versão futura F01–F05 implementada, Linux/macOS ou WSL, Docker/Compose, Git, Node.js LTS; projeto no ar com seed conforme `AGENTS.md`; navegador e credenciais/API descritos no README. Itens F06 aguardam sua integração. Não houve execução nesta rodada.
+**Pré-requisitos:** versão F01–F05 implementada, Linux/macOS ou WSL, Docker/Compose, Git, Node.js LTS; projeto no ar com seed conforme `AGENTS.md`; navegador e credenciais/API descritos no README. Itens F06 aguardam sua integração. Os veredictos de cada item constam nos relatórios de avaliação independente apontados em `../../estado.md`; ausência de relatório não é aprovação.
 
 | Item | Critérios PRD | Procedimento e efeito observável |
 |---|---|---|

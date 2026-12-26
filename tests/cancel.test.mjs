@@ -174,6 +174,22 @@ try {
     }
   });
 
+  await test('check-in simultâneo ao cancelamento: o ingresso termina estornado e só conta check-in se a entrada foi liberada antes', async () => {
+    for (let round = 0; round < 6; round++) {
+      const eventId = await publishedEvent(cookieA, `checkin-corrida${round}`, 5);
+      const created = await (await apiBuy(eventId, '4000000000000001')).json();
+      await waitTicket(created.ticketId, 'confirmed');
+      const [checkinResponse, cancelResponse] = await Promise.all([post(`/api/organizador/eventos/${eventId}/checkin`, { code: created.code }, cookieA), cancel(eventId, cookieA)]);
+      const outcome = checkinResponse.headers.get('location').split('checkin=')[1];
+      assert.match(cancelResponse.headers.get('location'), /cancelado=1/);
+      assert.ok(outcome === 'liberada' || outcome === 'cancelado', outcome);
+      const row = (await client.query('SELECT status, checked_in FROM tickets WHERE id = $1', [created.ticketId])).rows[0];
+      assert.equal(row.status, 'refunded');
+      assert.equal(row.checked_in, outcome === 'liberada');
+      assert.equal(await statusOf(eventId), 'cancelled');
+    }
+  });
+
   await test('compras simultâneas e cancelamento: ocupadas nunca excedem a lotação e nada vende depois', async () => {
     const eventId = await publishedEvent(cookieA, 'compra-cancela', 3);
     const results = await Promise.all([...Array.from({ length: 12 }, () => apiBuy(eventId, '4000000000000003')), cancel(eventId, cookieA)]);

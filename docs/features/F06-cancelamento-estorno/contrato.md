@@ -1,6 +1,6 @@
 # F06 — Contrato verificável
 
-**Pré-requisitos:** todas as features futuras implementadas; Linux/macOS ou WSL, Docker/Compose, Git e Node.js LTS; serviços em execução conforme `AGENTS.md`, seed, navegador, `$API`, `$KEY` e credenciais conforme README futuro. Testar gateway com tempos padrão e serviços disponíveis. Nada abaixo foi executado nesta rodada.
+**Pré-requisitos:** todas as features implementadas; Linux/macOS ou WSL, Docker/Compose, Git e Node.js LTS; serviços em execução conforme `AGENTS.md`, seed, navegador, `$API`, `$KEY` e credenciais conforme README. Testar gateway com tempos padrão e serviços disponíveis. Os veredictos de cada item constam nos relatórios de avaliação independente apontados em `../../estado.md`; ausência de relatório não é aprovação.
 
 | Item | Critérios PRD | Procedimento e efeito observável |
 |---|---|---|
