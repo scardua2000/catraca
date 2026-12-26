@@ -23,6 +23,16 @@ services:
         condition: service_healthy
     command: ["node", "scripts/seed.mjs"]
     restart: "no"
+  worker:
+    build: .
+    environment:
+      DATABASE_URL: postgres://catraca:catraca-local@db:5432/catraca
+      GATEWAY_MODE: simulated
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["node", "scripts/worker.mjs"]
+    restart: unless-stopped
   web:
     build: .
     environment:
@@ -32,6 +42,8 @@ services:
     depends_on:
       init:
         condition: service_completed_successfully
+      worker:
+        condition: service_started
     ports:
       - "127.0.0.1:3000:3000"
     restart: unless-stopped

@@ -1,7 +1,7 @@
 # Guia de agentes — Catraca
 
 ## Situação
-Fundação Next.js/PostgreSQL e acesso F01 implementados; integrações entre features, PR paralelo e avaliação completa permanecem pendentes. Fonte autorizada: `enunciado-especificacao.md` (reescrita), PRD em `docs/prd.md`.
+Fundação Next.js/PostgreSQL, acesso F01, eventos F02 e compra/gateway F03 (worker em container) implementados; integrações entre features, PR paralelo e avaliação completa permanecem pendentes. Fonte autorizada: `enunciado-especificacao.md` (reescrita), PRD em `docs/prd.md`.
 
 ## Comandos
 Executar na raiz em Windows, Linux ou macOS, com Docker/Compose, Git e Node.js LTS; WSL também é suportado.
@@ -12,7 +12,7 @@ npm run down
 npm run gates
 ```
 
-`up` constrói, sobe o banco, aplica schema e seed e sobe a página inicial; `down` encerra os serviços/portas e preserva o volume; `gates` executa testes automatizados e TypeScript. `npm run seed` reexecuta a seed. O README documenta porta, credenciais locais e chave de parceiro. Compose contém aplicação e banco; o worker será implementado em F03.
+`up` constrói, sobe o banco, aplica schema e seed e sobe a página inicial; `down` encerra os serviços/portas e preserva o volume; `gates` executa testes automatizados e TypeScript. `npm run seed` reexecuta a seed. O README documenta porta, credenciais locais e chave de parceiro. Compose contém aplicação e banco; o worker (`scripts/worker.mjs`) é o serviço `worker`, iniciado por `up`.
 
 ## Regras
 - Seguir `docs/prd.md`, contratos e ordem das waves. Na wave 4, F04 e F05 em worktrees/branches separados e PRs próprios com commits comprovadamente sobrepostos; registrar links. Só criar commit ou publicar quando autorizado pelo usuário.

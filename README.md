@@ -1,6 +1,6 @@
 # Catraca
 
-Produto de ingressos para o desafio do MBA Full Cycle. Cadastro de participantes, acesso, gestão de eventos (criar, editar, publicar) e vitrine pública estão disponíveis; vendas, gateway, check-in, cancelamento e API ainda não estão implementados. A fonte autorizada é [`enunciado-especificacao.md`](enunciado-especificacao.md), uma especificação reescrita.
+Produto de ingressos para o desafio do MBA Full Cycle. Cadastro de participantes, acesso, gestão de eventos (criar, editar, publicar) e vitrine pública estão disponíveis; compra pela vitrine com gateway simulado e Meus ingressos também; check-in, painel, cancelamento e API de parceiros ainda não estão implementados. A fonte autorizada é [`enunciado-especificacao.md`](enunciado-especificacao.md), uma especificação reescrita.
 
 ## Executar
 
@@ -30,11 +30,11 @@ npm run seed
 | Organizador B | `organizador.b@catraca.local` | `CatracaLocal123!` |
 | Participante | `participante@catraca.local` | `CatracaLocal123!` |
 
-Chave de parceiro de desenvolvimento: `catraca-local-partner-key`. São credenciais públicas e exclusivamente locais; não usar em produção. Use `/cadastro` para criar conta de participante e `/entrar` para acessar as contas; `/organizador` é restrita a organizadores, que criam, editam e publicam seus eventos em `/organizador/eventos/{id}`; a vitrine pública está na página inicial (`/`) e lista só eventos publicados. A API de parceiros ainda não existe. O padrão configura `GATEWAY_MODE=simulated`; nenhum gateway, cobrança ou chave real de pagamento foi implementado nesta rodada.
+Chave de parceiro de desenvolvimento: `catraca-local-partner-key`. São credenciais públicas e exclusivamente locais; não usar em produção. Use `/cadastro` para criar conta de participante e `/entrar` para acessar as contas; `/organizador` é restrita a organizadores, que criam, editam e publicam seus eventos em `/organizador/eventos/{id}`; a vitrine pública está na página inicial (`/`) e lista só eventos publicados. Participantes compram na vitrine com cartão de 16 dígitos (final 0001 aprova em 2,5 s, 0002 recusa em 2,5 s, 0003 aprova em 32 s, 0004 recusa em 32 s, outros recusam em 2,5 s) e veem os ingressos em `/conta/ingressos`; o worker do gateway roda como serviço `worker` do Compose. A API de parceiros ainda não existe. O padrão configura `GATEWAY_MODE=simulated`; nenhum gateway, cobrança ou chave real de pagamento foi implementado nesta rodada.
 
 ## Arquitetura e estado
 
-Next.js/TypeScript em Node.js LTS e PostgreSQL em containers; Compose coordena bootstrap e persistência. `db/schema.sql` contém contas, eventos, ingressos com cinco estados e `checked_in` separado, e jobs persistentes sem dados de cartão. Para funcionalidades futuras, a decisão de lock transacional de capacidade e processamento assíncrono idempotente está no PRD; não estão implementados nem comprovados pela fundação. Um worker será criado ao implementar F03.
+Next.js/TypeScript em Node.js LTS e PostgreSQL em containers; Compose coordena bootstrap e persistência. `db/schema.sql` contém contas, eventos, ingressos com cinco estados e `checked_in` separado, e jobs persistentes sem dados de cartão. A compra aplica o lock transacional por evento (`SELECT ... FOR UPDATE`, contagem após o lock) descrito no PRD; a resposta do gateway é assíncrona: a compra grava ingresso pendente e job na mesma transação e responde, e o worker aplica o resultado de forma condicional e idempotente. A prova concorrente está em `tests/purchases.test.mjs` e nos relatórios de avaliação. O serviço `worker` processa jobs persistentes do gateway simulado (F03).
 
 ## Artefatos
 
