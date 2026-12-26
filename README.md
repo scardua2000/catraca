@@ -1,6 +1,6 @@
 # Catraca
 
-Produto de ingressos para o desafio do MBA Full Cycle. Cadastro de participantes, acesso e saída estão disponíveis; vendas, gateway, gestão de eventos, check-in e API ainda não estão implementados. A fonte autorizada é [`enunciado-especificacao.md`](enunciado-especificacao.md), uma especificação reescrita.
+Produto de ingressos para o desafio do MBA Full Cycle. Cadastro de participantes, acesso, gestão de eventos (criar, editar, publicar) e vitrine pública estão disponíveis; vendas, gateway, check-in, cancelamento e API ainda não estão implementados. A fonte autorizada é [`enunciado-especificacao.md`](enunciado-especificacao.md), uma especificação reescrita.
 
 ## Executar
 
@@ -30,7 +30,7 @@ npm run seed
 | Organizador B | `organizador.b@catraca.local` | `CatracaLocal123!` |
 | Participante | `participante@catraca.local` | `CatracaLocal123!` |
 
-Chave de parceiro de desenvolvimento: `catraca-local-partner-key`. São credenciais públicas e exclusivamente locais; não usar em produção. Use `/cadastro` para criar conta de participante e `/entrar` para acessar as contas; `/organizador` é restrita a organizadores. A API de parceiros ainda não existe. O padrão configura `GATEWAY_MODE=simulated`; nenhum gateway, cobrança ou chave real de pagamento foi implementado nesta rodada.
+Chave de parceiro de desenvolvimento: `catraca-local-partner-key`. São credenciais públicas e exclusivamente locais; não usar em produção. Use `/cadastro` para criar conta de participante e `/entrar` para acessar as contas; `/organizador` é restrita a organizadores, que criam, editam e publicam seus eventos em `/organizador/eventos/{id}`; a vitrine pública está na página inicial (`/`) e lista só eventos publicados. A API de parceiros ainda não existe. O padrão configura `GATEWAY_MODE=simulated`; nenhum gateway, cobrança ou chave real de pagamento foi implementado nesta rodada.
 
 ## Arquitetura e estado
 
