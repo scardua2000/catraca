@@ -1,18 +1,22 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { currentIdentity } from "../../../../lib/auth";
+import { checkinMessages, eventPanel } from "../../../../lib/checkin";
 import { formatCents, formatUtc, getOwnedEvent, statusLabels } from "../../../../lib/events";
 import { ErrorList, EventFields } from "../../event-form";
 
 export const dynamic = "force-dynamic";
 
-export default async function Evento({ params, searchParams }: { params: Promise<{ eventId: string }>; searchParams: Promise<{ erro?: string; criado?: string; salvo?: string; publicado?: string }> }) {
+export default async function Evento({ params, searchParams }: { params: Promise<{ eventId: string }>; searchParams: Promise<{ erro?: string; criado?: string; salvo?: string; publicado?: string; checkin?: string }> }) {
   const account = await currentIdentity();
   if (!account || account.role !== "organizer") notFound();
   const { eventId } = await params;
   const event = await getOwnedEvent(account.id, eventId);
   if (!event) notFound();
-  const { erro, criado, salvo, publicado } = await searchParams;
+  const { erro, criado, salvo, publicado, checkin } = await searchParams;
+  const panel = await eventPanel(account.id, eventId);
+  if (!panel) notFound();
+  const checkinMessage = checkin && Object.hasOwn(checkinMessages, checkin) ? checkinMessages[checkin as keyof typeof checkinMessages] : null;
   return (
     <main>
       <h1>Gestão do evento: {event.name}</h1>
@@ -36,7 +40,24 @@ export default async function Evento({ params, searchParams }: { params: Promise
           <button type="submit">Publicar</button>
         </form>
       )}
-      <p>Cancelamento, check-in e painel serão disponibilizados com F06 e F05.</p>
+      <h2>Check-in</h2>
+      {checkinMessage && <p role="status" data-testid="checkin-result">{checkinMessage}</p>}
+      <form method="post" action={`/api/organizador/eventos/${event.id}/checkin`}>
+        <label>Código do ingresso <input name="code" required maxLength={64} autoComplete="off" /></label>
+        <button type="submit">Registrar entrada</button>
+      </form>
+      <h2>Painel</h2>
+      <table data-testid="panel">
+        <tbody>
+          <tr><th>Confirmados</th><td>{String(panel.confirmed)}</td></tr>
+          <tr><th>Pendentes</th><td>{String(panel.pending)}</td></tr>
+          <tr><th>Check-ins</th><td>{String(panel.checkedIn)}</td></tr>
+          <tr><th>Vagas disponíveis</th><td>{String(panel.availableSeats)}</td></tr>
+          <tr><th>Receita</th><td>{formatCents(panel.revenueCents)}</td></tr>
+          <tr><th>Estornados</th><td>{String(panel.refunded)}</td></tr>
+        </tbody>
+      </table>
+      <p>O cancelamento do evento será disponibilizado com a F06.</p>
       <p><Link href="/organizador">Voltar</Link></p>
     </main>
   );
