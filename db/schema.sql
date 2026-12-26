@@ -41,6 +41,7 @@ CREATE TABLE IF NOT EXISTS tickets (
 );
 
 CREATE INDEX IF NOT EXISTS tickets_event_status_idx ON tickets(event_id, status);
+CREATE INDEX IF NOT EXISTS tickets_participant_idx ON tickets(participant_id);
 
 CREATE TABLE IF NOT EXISTS gateway_jobs (
   id uuid PRIMARY KEY,
