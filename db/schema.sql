@@ -7,6 +7,15 @@ CREATE TABLE IF NOT EXISTS accounts (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash text PRIMARY KEY,
+  account_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  expires_at timestamptz NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS sessions_account_id_idx ON sessions(account_id);
+
 CREATE TABLE IF NOT EXISTS events (
   id uuid PRIMARY KEY,
   owner_id uuid NOT NULL REFERENCES accounts(id),
