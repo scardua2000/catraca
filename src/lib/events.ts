@@ -146,6 +146,17 @@ export function publishOwnedEvent(ownerId: string, eventId: string, now = new Da
   });
 }
 
+export function cancelOwnedEvent(ownerId: string, eventId: string) {
+  return withLockedEvent(ownerId, eventId, async (client, status) => {
+    if (status !== "published") return "estado";
+    await client.query("UPDATE events SET status = 'cancelled' WHERE id = $1", [eventId]);
+    await client.query("UPDATE tickets SET status = 'refunded' WHERE event_id = $1 AND status = 'confirmed'", [eventId]);
+    await client.query("UPDATE tickets SET status = 'cancelled' WHERE event_id = $1 AND status = 'pending'", [eventId]);
+    await client.query("UPDATE gateway_jobs SET completed_at = clock_timestamp() WHERE completed_at IS NULL AND ticket_id IN (SELECT id FROM tickets WHERE event_id = $1)", [eventId]);
+    return "ok";
+  });
+}
+
 export function formatCents(cents: number) {
   const reais = String(Math.floor(cents / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   return `R$ ${reais},${String(cents % 100).padStart(2, "0")}`;
