@@ -10,3 +10,16 @@
 | F02-T04 | E04, I07 | Confirmar URL própria por evento com operações de editar/publicar/cancelar/check-in/painel; comparar duas URLs, inserir código de ingresso do outro evento no check-in e obter `Ingresso inválido para este evento`. Requer F05/F06 para controles completos. |
 | F02-T05 | I01 | A cria evento; B não o encontra na lista nem vê dados por URL direta; participante e visitante também não acessam gestão. |
 | F02-T06 | I09 | Cancelar evento publicado: desaparece da vitrine, edição e republicação são negadas e vagas tornam-se zero. Requer F06. |
+
+## Situação de implementação (branch feature/f02-eventos)
+
+Implementado: criação, edição e publicação por organizador proprietário, URL própria `/organizador/eventos/{id}`, vitrine pública na página inicial e testes automatizados em `tests/events.test.mjs` (gates). Execução do contrato e aprovação dependem de relatório de avaliação independente, registrado em `docs/estado.md`; ausência de relatório não é aprovação.
+
+| Item | Exercitável na F02 | Pendente de integração (não aprovado) |
+|---|---|---|
+| F02-T01 | Integral: criação e edição com campos ausentes, data passada, lotação 0/fracionária e preço não positivo rejeitados; criação válida aceita, nasce rascunho. | — |
+| F02-T02 | Vitrine oculta rascunho para visitante e participante e exibe publicado com preço e vagas. | GET partner events e aceite/negação de compra: F03/F04. |
+| F02-T03 | Lotação mínima 1 e preço maior que zero na edição; aumento de lotação e troca de preço aceitos. | Rejeição de lotação abaixo das ocupadas com ingressos reais e preço novo só para compras posteriores (snapshot): F03. A checagem sob lock existe no código, mas só se considera provada com compras reais da F03. |
+| F02-T04 | URL própria por evento com edição e publicação, e isolamento por proprietário. | Cancelar, check-in e painel e a mensagem `Ingresso inválido para este evento`: F05/F06. |
+| F02-T05 | Integral: lista e URL direta isoladas entre A e B; visitante e participante negados. | — |
+| F02-T06 | — | Cancelamento de evento publicado, vitrine e vagas zero: F06. |
